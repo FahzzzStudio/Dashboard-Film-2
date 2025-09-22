@@ -6,7 +6,7 @@ function film($conn) {
     $query = "SELECT f.*, GROUP_CONCAT(g.nama_genre SEPARATOR ', ') as genres FROM film f
     LEFT JOIN film_genre fg ON f.id_film = fg.id_film
     LEFT JOIN genre g ON fg.id_genre = g.id_genre
-    GROUP BY f.id_film";
+    GROUP BY f.id_film DESC";
     
     $result = mysqli_query($conn, $query);
 
@@ -80,6 +80,7 @@ function getGenresByFilm($conn, $id) {
 
 // update film
 function editFilm($conn, $data, $file, $id) {
+    $id = (int)$id;
     $judul = htmlspecialchars($data['judul']);
     $sutradara = htmlspecialchars($data['sutradara']);
     $durasi = htmlspecialchars($data['durasi']);
@@ -188,7 +189,7 @@ function login($conn, $data) {
     $password = htmlspecialchars($data['password']);
 
     // cek username
-    $result = mysqli_query($conn, "SELECT * FROM user WHERE username='$username'");
+    $result = mysqli_query($conn, "SELECT * FROM admin WHERE username='$username'");
     if (mysqli_num_rows($result) === 1) {
         // cek password
         $row = mysqli_fetch_assoc($result);

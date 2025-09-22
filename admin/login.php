@@ -1,8 +1,8 @@
 <?php
 session_start();
 require "../function/function.php";
-if (!isset($_POST['login'])) {
-    if (login($conn, $_POST['username'], $_POST['password'])) {
+if (isset($_POST['login'])) {
+    if (login($conn, $_POST)) {
         // login berhasil
         header("Location: dashboard.php");
         exit;

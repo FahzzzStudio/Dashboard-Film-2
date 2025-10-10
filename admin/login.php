@@ -18,20 +18,25 @@ if (isset($_POST['login'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Admin</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
-    <h1>Login Admin</h1>
-    <?php if (isset($error)): ?>
-        <p style="color: red;"><?= $error; ?></p>
-    <?php endif; ?>
-    <form action="" method="POST">
-        <label for="username">Username:</label><br>
-        <input type="text" name="username" id="username" required><br><br>
+<body class="body-login">
+    <div class="container-login">
+        <?php if (isset($error)): ?>
+            <p style="color: red;"><?= $error; ?></p>
+        <?php endif; ?>
+        <form action="home.php" method="POST" class="form-login">
+            <h1>Login Admin</h1>
+            <p>Login sebagai admin</p>
 
-        <label for="password">Password:</label><br>
-        <input type="password" name="password" id="password" required><br><br>
+            <label for="username">Username</label><br>
+            <input type="text" name="username" id="username" placeholder="Masukkan username" required><br><br>
 
-        <button type="submit" name="login">Login</button>
-    </form>
+            <label for="password">Password</label><br>
+            <input type="password" name="password" id="password" placeholder="Masukkan password" required><br><br>
+
+            <button class="button-login" type="submit" name="login">Login</button>
+        </form>
+    </div>
 </body>
 </html>

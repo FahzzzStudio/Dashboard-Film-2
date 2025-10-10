@@ -22,8 +22,8 @@ $genres = getGenres($conn);
     <div class="main-content">
         <!-- Enhanced page header -->
         <div class="page-header">
-            <h1>🎬 Movie Collection</h1>
-            <p class="page-subtitle">Discover and manage your favorite films</p>
+            <h1>🎬 Koleksi Film</h1>
+            <p class="page-subtitle">Temukan dan kelola film favorit Anda</p>
         </div>
 
         <!-- Enhanced filter section with modern styling -->

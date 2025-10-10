@@ -60,7 +60,7 @@ function hapusfilm($conn, $id) {
     return mysqli_query($conn, $query);
 }
 
-// Edit Film
+// ====== Edit Film ======
 // ambil film by id
 function getFilmById($conn, $id) {
     $query = "SELECT * FROM film WHERE id_film = $id";

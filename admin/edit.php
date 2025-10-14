@@ -1,6 +1,7 @@
 <?php
 require "../function/function.php";
 include "../admin/sidebar.php";
+include "../admin/navbar.php";
 
 // ambil id film dari URL
 $id = $_GET['id'];
@@ -35,7 +36,7 @@ if (isset($_POST['update'])) {
 </head>
 <body>
     <!-- Added top navbar for consistency -->
-    <nav class="top-navbar">
+    <!-- <nav class="top-navbar">
         <div class="navbar-left">
             <h1>Edit Films</h1>
         </div>
@@ -53,7 +54,7 @@ if (isset($_POST['update'])) {
                 </div>
             </div>
         </div>
-    </nav>
+    </nav> -->
 
     <div class="main-content">
         <!-- Enhanced header with breadcrumb and modern styling -->

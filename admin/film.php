@@ -27,7 +27,7 @@ $films = film($conn);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie Dashboard - Manage Films</title>
+    <title>Dasbord Film - Kelola Film</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -56,13 +56,13 @@ $films = film($conn);
 
     <div class="main-content">
         <div class="page-header">
-            <h1>🎬 Manage Films</h1>
-            <p class="page-subtitle">Discover and manage your favorite films</p>
+            <h1>🎬 Kelola Film</h1>
+            <p class="page-subtitle">Temukan dan kelola film favorit Anda</p>
         </div>
         <!-- Enhanced form container -->
         <div class="form-container">
             <h2><i class="fas fa-edit"></i> 
-                Add New Film
+                Tambahkan Film Baru
             </h2>
             <form action="" method="post" enctype="multipart/form-data">
                 <label for="judul">
@@ -83,13 +83,13 @@ $films = film($conn);
 
                 <label for="poster">
                     <i class="fas fa-image"></i>
-                    Poster Image
+                    Poster Film
                 </label>
                 <input type="file" name="poster" id="poster" accept="image/*" required>
 
                 <label for="sinopsis">
                     <i class="fas fa-align-left"></i>
-                    Synopsis
+                    Sinopsis
                 </label>
                 <textarea name="sinopsis" id="sinopsis" placeholder="Enter film synopsis"></textarea>
 
@@ -103,7 +103,7 @@ $films = film($conn);
 
                 <label>
                     <i class="fas fa-tags"></i>
-                    Genres</label>
+                    Genre</label>
                 <div class="checkbox-group">
                     <?php foreach ($genres as $g): ?>
                     <div class="checkbox-item">
@@ -115,24 +115,24 @@ $films = film($conn);
 
                 <button type="submit" name="tambah">
                     <i class="fas fa-save"></i>
-                    Add Film</button>
+                    Tambahkan Film</button>
             </form>
         </div>
 
         <!-- Enhanced table container -->
         <div class="table-container">
-            <h2>Film List</h2>
+            <h2>Daftar Film</h2>
             <table>
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Title</th>
-                        <th>Director</th>
-                        <th>Duration</th>
+                        <th>Judul</th>
+                        <th>Sutradara</th>
+                        <th>Durasi</th>
                         <th>Status</th>
                         <th>Genre</th>
                         <th>Poster</th>
-                        <th>Actions</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -158,7 +158,7 @@ $films = film($conn);
                         <td>
                             <div class="action-buttons">
                                 <a href="edit.php?id=<?= $f['id_film']; ?>">Edit</a>
-                                <a href="?hapus=<?= $f['id_film']; ?>" onclick="return confirm('Are you sure you want to delete this film?')">Delete</a>
+                                <a href="?hapus=<?= $f['id_film']; ?>" onclick="return confirm('Are you sure you want to delete this film?')">Hapus</a>
                             </div>
                         </td>
                     </tr>

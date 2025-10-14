@@ -29,14 +29,14 @@ $genres = getGenres($conn);
         <!-- Enhanced filter section with modern styling -->
         <form class="filter" method="get">
             <div>
-                <label for="search" style="display: block; margin-bottom: 4px; font-size: 12px; color: #94a3b8;">Search Title</label>
-                <input type="text" name="search" id="search" placeholder="Search movie titles..." value="<?= htmlspecialchars($search) ?>">
+                <label for="search" style="display: block; margin-bottom: 4px; font-size: 12px; color: #94a3b8;">Cari Judul</label>
+                <input type="text" name="search" id="search" placeholder="Cari judul film..." value="<?= htmlspecialchars($search) ?>">
             </div>
 
             <div>
                 <label for="status" style="display: block; margin-bottom: 4px; font-size: 12px; color: #94a3b8;">Status</label>
                 <select name="status" id="status">
-                    <option value="">All Status</option>
+                    <option value="">Semua Status</option>
                     <option value="upcoming" <?= $status=='upcoming'?'selected':''; ?>>Upcoming</option>
                     <option value="now_playing" <?= $status=='now_playing'?'selected':''; ?>>Now Playing</option>
                 </select>
@@ -45,7 +45,7 @@ $genres = getGenres($conn);
             <div>
                 <label for="genre" style="display: block; margin-bottom: 4px; font-size: 12px; color: #94a3b8;">Genre</label>
                 <select name="genre" id="genre">
-                    <option value="">All Genres</option>
+                    <option value="">Semua Genre</option>
                     <?php foreach ($genres as $g): ?>
                         <option value="<?= $g['id_genre'] ?>" <?= $genre==$g['id_genre']?'selected':''; ?>>
                         <?= $g['nama_genre'] ?>
